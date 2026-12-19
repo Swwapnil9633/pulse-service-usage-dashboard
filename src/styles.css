@@ -1,0 +1,113 @@
+* { box-sizing: border-box }
+:root {
+  font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #182339;
+  background: #f5f7fb;
+  font-variant-numeric: tabular-nums;
+  --line: #dfe5ee;
+  --muted: #586882;
+  --blue: #2d51cf;
+}
+body, p, h1, h2 { margin: 0 }
+.wrap { width: min(1200px, 93%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.bar, .brand, .toolbar, .filters, .tableHeading, aside, .chart h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar { height: 66px; color: var(--muted) }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.7px; color: #14203a; gap: 9px }
+.brand span, .badge { display: grid; place-items: center; border-radius: 10px; width: 36px; height: 36px; flex: none }
+.brand span { background: #355aeb; color: white }
+.sectionName { border-left: 1px solid var(--line); padding-left: 16px; margin-left: 5px }
+.period { margin-left: auto; font-size: 13px }
+main.wrap { padding: 26px 0 48px; display: grid; grid-template-columns: minmax(0,1fr); gap: 18px }
+.toolbar, .tableHeading { justify-content: space-between; flex-wrap: wrap }
+.toolbar { margin-bottom: 4px }
+h1 { font-size: 29px; letter-spacing: -1px }
+h2 { font-size: 16px; font-weight: 650; letter-spacing: -.3px }
+.filters { align-items: flex-end; flex-wrap: wrap }
+label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted) }
+button, input, select {
+  height: 37px;
+  border-radius: 7px;
+  border: 1px solid #ccd5e2;
+  padding: 0 11px;
+  color: #22314c;
+  background: white;
+  font: 14px "Segoe UI", sans-serif;
+  min-width: 0;
+}
+button, select, summary { cursor: pointer }
+button { font-weight: 600; color: var(--blue) }
+button:hover, select:hover { border-color: var(--blue) }
+:focus-visible { outline: 3px solid #90adff; outline-offset: 2px }
+.link { border: 0; background: transparent; padding: 0; color: var(--blue) }
+.link:hover { text-decoration: underline }
+select { min-width: 160px }
+.panel { background: white; border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 2px 4px #1c326005 }
+.metrics, .charts { display: grid; gap: 18px; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.metric { padding: 19px 22px }
+.metric .badge { float: right }
+.requests { color: #3058da; background: #edf2ff }
+.errors { color: #ca4736; background: #fff0eb }
+.spend { color: #077d65; background: #e0f7f1 }
+.metric h2 { font-size: 14px; color: var(--muted); font-weight: 550; letter-spacing: 0 }
+.metric strong { display: block; font-size: clamp(24px,2.5vw,32px); letter-spacing: -1px; margin: 4px 0 2px; font-weight: 650 }
+small { font-size: 12.5px; color: var(--muted) }
+aside { background: #fff9ec; border: 1px solid #efdaa6; border-radius: 12px; padding: 15px 20px; color: #6b4108 }
+aside .badge { background: #ffedc2; color: #a66000 }
+aside p, aside small { color: #775627; font-size: 13px; margin-top: 2px }
+aside button { margin-left: auto; color: #754408; border-color: #e5cd97; white-space: nowrap }
+.notice { color: var(--muted); padding: 6px 14px }
+.charts { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.chart { padding: 18px 20px 13px }
+.chart h2 { gap: 9px }
+.chart i { width: 10px; height: 10px; border-radius: 3px }
+.plot { height: 190px; margin: 14px -6px 4px; font-size: 11px }
+.recharts-cartesian-axis-tick-value { fill: #60718b }
+.tip { display: grid; background: white; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px }
+.warning { color: #915600 }
+.tableHeading { padding: 16px 21px }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; font-size: 13px }
+th, td { padding: 11px 18px; border-top: 1px solid #e9edf3 }
+th { font-size: 12px; font-weight: 600; background: #f8fafd; color: var(--muted) }
+:is(th,td):nth-child(-n+2) { text-align: left }
+td:nth-child(2) { color: var(--muted) }
+td small { margin-left: 4px }
+td button { height: auto; padding: 3px 0 }
+tbody tr:hover { background: #f7faff }
+summary { padding: 18px 21px; font-weight: 600 }
+summary span { float: right; font-size: 13px; color: var(--muted); font-weight: 400 }
+.quality p, .issue { padding: 12px 21px; border-top: 1px solid var(--line); color: var(--muted) }
+.issue { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 14px; font-size: 13px }
+.state { padding: 45px 20px; text-align: center }
+.state button { margin: 12px }
+@media (max-width: 900px) {
+  .metrics, .charts { gap: 10px }
+  .metric { padding: 14px }
+  .metric .badge { width: 28px; height: 28px }
+  .charts, .issue { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 680px) {
+  .sectionName { display: none }
+  .period { font-size: 11px }
+  .bar { height: 58px }
+  main.wrap { gap: 12px; padding-top: 18px }
+  .filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; gap: 8px }
+  .filters label:first-child { grid-column: 1/3 }
+  .filters .link { height: 26px; justify-self: start }
+  .metrics { grid-template-columns: minmax(0,1fr) }
+  .metric { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px }
+  .metric .badge { grid-row: 1/3 }
+  .metric strong { grid-column: 3; grid-row: 1/3; font-size: 21px }
+  .metric small { font-size: 11px }
+  aside { display: grid; padding: 14px }
+  aside .badge { display: none }
+  aside button { justify-self: start; margin: 0 }
+  .chart { padding: 14px }
+  summary span { float: none; display: block }
+  .tableHeading input { width: 100% }
+}
